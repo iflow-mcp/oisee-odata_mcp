@@ -1,31 +1,34 @@
 """
-OData MCP Library - A modular implementation of OData v2 to MCP bridge.
+OData MCP Library
+
+A bridge between OData v2 services and the Model Context Protocol (MCP).
 """
 
-from .models import (
-    EntityProperty,
-    EntityType,
-    EntitySet,
-    FunctionImport,
-    ODataMetadata
-)
-from .guid_handler import ODataGUIDHandler
-from .metadata_parser import MetadataParser
-from .client import ODataClient
 from .bridge import ODataMCPBridge
-from .name_shortener import NameShortener
-from .hint_manager import HintManager
+from .client import ODataClient
+from .metadata_parser import MetadataParser
+from .models import (
+    ODataMetadata,
+    EntitySet,
+    EntityType,
+    EntityProperty,
+    FunctionImport,
+)
+from .oauth_handler import OAuthTokenManager, OAuthConfig
+from .guid_handler import ODataGUIDHandler
 
 __all__ = [
-    'EntityProperty',
-    'EntityType', 
-    'EntitySet',
-    'FunctionImport',
-    'ODataMetadata',
-    'ODataGUIDHandler',
-    'MetadataParser',
-    'ODataClient',
-    'ODataMCPBridge',
-    'NameShortener',
-    'HintManager'
+    "ODataMCPBridge",
+    "ODataClient",
+    "MetadataParser",
+    "ODataMetadata",
+    "EntitySet",
+    "EntityType",
+    "EntityProperty",
+    "FunctionImport",
+    "OAuthTokenManager",
+    "OAuthConfig",
+    "ODataGUIDHandler",
 ]
+
+__version__ = "0.1.0"
